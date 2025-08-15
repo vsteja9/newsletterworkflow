@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tech Bytes</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #e9e9e9; }
+        p { margin: 0 0 1em 0; }
+        ul { padding-left: 20px; margin: 0 0 1em 0; }
+        li { margin-bottom: 0.5em; }
+    </style>
+</head>
+<body>
+<table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color:#e9e9e9;">
+    <tr>
+        <td align="center">
+            <table width="800" border="0" cellspacing="0" cellpadding="0" style="max-width: 800px; background-color: #ffffff; margin: 20px 0;">
+                <!-- HEADER -->
+                <tr>
+                    <td style="background-color: #5e2a84; padding: 20px 40px;">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td width="60%" valign="middle">
+                                    <h1 style="color: #ffffff; font-size: 52px; margin: 0; font-weight: bold;">TECH BYTES</h1>
+                                </td>
+                                <td width="40%" valign="top" align="right">
+                                    <!-- Changed src to cid for local image embedding -->
+                                    <img src="cid:logoimage" alt="Paathshaala Logo" width="100" style="display: block; margin-bottom: 10px;">
+                                    <p style="color: #000000; font-size: 14px; margin: 0;"><strong>Bulletin {{ bulletin_number }} | {{ date }}</strong></p>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <!-- HERO IMAGE -->
+                <tr>
+                    <td>
+                        <!-- Changed src to cid and added max-height for sizing control -->
+                        <img src="cid:heroimage" alt="Company Building" style="display: block; width: 100%; max-height: 350px; object-fit: cover;">
+                    </td>
+                </tr>
+                <!-- CONTENT BODY -->
+                <tr>
+                    <td style="padding: 20px 40px;">
+                        <table width="100%" border="1" cellspacing="0" cellpadding="20" style="border-collapse: collapse; border-color: #000000;">
+                            <tr>
+                                <td>
+                                    <!-- Main Title -->
+                                    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 20px;">
+                                        <tr>
+                                            <td style="background-color: #000000; padding: 10px;">
+                                                <h2 style="color: #ffffff; margin: 0; font-size: 22px;">{{ main_title }}</h2>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <!-- Introduction -->
+                                    <p style="font-size: 16px; color: #333333; line-height: 1.6;">{{ introduction }}</p>
+                                    
+                                    <!-- Dynamic Sections -->
+                                    {% for section in sections %}
+                                    <h3 style="color: #000000; font-size: 20px; margin: 25px 0 10px 0;">{{ section.title }}</h3>
+                                    {% if section.content is string %}
+                                        <p style="font-size: 16px; color: #333333; line-height: 1.6;">{{ section.content }}</p>
+                                    {% else %}
+                                        <ul style="font-size: 16px; color: #333333; line-height: 1.6;">
+                                        {% for item in section.content %}
+                                            <li>{{ item }}</li>
+                                        {% endfor %}
+                                        </ul>
+                                    {% endif %}
+                                    {% endfor %}
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <!-- FOOTER -->
+                <tr>
+                    <td style="background-color: #5e2a84; padding: 20px 40px; text-align: center;">
+                        <p style="color: #ffffff; font-size: 14px; margin: 0;">
+                            If you have exciting content you'd like to share, feel free to write to us at 
+                            <a href="mailto:Paathshaala.Team@ncrvoyix.com" style="color: #ffffff; text-decoration: underline;">Paathshaala.Team@ncrvoyix.com</a>
+                            and we may feature your contribution in our next issue.
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
