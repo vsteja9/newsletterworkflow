@@ -1,40 +1,54 @@
 import google.generativeai as genai
 import json
+import re
 
-def fetch_newsletter_content(api_key, start_date, end_date):
-    """
-    Finds trending tech topics and generates full, concise content for each.
-    """
+def fetch_newsletter_content(api_key, start_date, end_date, optional_topics=None):
     genai.configure(api_key=api_key)
     model = genai.GenerativeModel('gemini-1.5-flash-latest')
 
+    if optional_topics:
+        topic_instruction = f"""
+        Your task is to write a detailed summary for each of the following 3 topics: {', '.join(optional_topics)}.
+        The LAST topic ('{optional_topics[2]}') MUST be a longer, more detailed feature summary of 235 words to fill the page.
+        The first two topics should be 188 words each.
+        """
+    else:
+        topic_instruction = f"""
+        Your task is to analyze news between {start_date} and {end_date} to identify the top 3 most impactful news events
+        relevant to software engineers. The third and final topic in the list MUST be a longer,
+        more detailed feature summary of 235 words to ensure the layout is balanced. The other two topics must be 188 words.
+        """
+
     prompt = f"""
-    Act as a Senior Technology Editor and a rigorous Fact-Checker for a professional newsletter. Your primary directive is to ensure absolute factual accuracy and relevance for an audience of software engineers and other technology professionals.
+    Act as a Senior Technology Editor and a rigorous Fact-Checker.
+    {topic_instruction}
 
-    Your task is to analyze and synthesize information from globally trusted, primary tech news sources (e.g., TechCrunch, The Verge, Ars Technica, Bloomberg Technology, Reuters, official engineering blogs from major tech companies) to identify the top 4 most impactful advancements and news events between {start_date} and {end_date}.
+    You must also generate two fun, tech-related riddles.
 
-    **Core Directives (Non-Negotiable):**
+     Your research MUST be from globally trusted, primary tech news sources (e.g., TechCrunch, The Verge, Reuters).
+    You MUST NOT hallucinate facts or invent information.
 
-    1.  **Audience Relevance:** The chosen topics MUST be directly useful or highly relevant to software engineers and tech employees. Prioritize news about new software frameworks, major updates to cloud services, significant open-source releases, impactful cybersecurity vulnerabilities, or major shifts in software development methodologies.
-    2.  **Factual Integrity:** You MUST NOT hallucinate, invent, or twist information. Your summary must be a direct and accurate representation of the facts reported in the source articles. Do not add speculative commentary or personal opinions.
-    3.  **Source Vetting:** The information must be verifiable against the trusted sources mentioned above.
+    **Core Directives:** Factual integrity is mandatory. Summaries must be accurate and based on trusted tech news sources.
 
     **Mandatory Output Specification:**
-
-    For each of the 4 topics you identify, you must provide:
-    1.  A short, compelling, and fact-based "title".
-    2.  A detailed "content" summary. This summary MUST be a single paragraph and strictly between 150 and 200 words. This word count is a mandatory constraint.
-    3.  An "author" name if one is clearly and prominently credited in the source article, otherwise the author field must be null.
-
-    Return your response as a single, valid JSON object with a root key "topics", which is an array of 4 topic objects.
+    Return your response as a single, valid JSON object with two root keys: "topics" and "fun_zone".
+    - "topics": An array of exactly 3 topic objects, each with a "title", "content", and optional "author".
+    - "fun_zone": An object with a "riddles" key, which is an array of 2 riddle strings.
     """
     
     try:
         response = model.generate_content(prompt)
-        json_text = response.text.replace('```json', '').replace('```', '').strip()
-        return json.loads(json_text)
+        # Use a regular expression to find the JSON block, ignoring any surrounding text
+        match = re.search(r'\{.*\}', response.text, re.DOTALL)
+        
+        if match:
+            json_text = match.group(0)
+            return json.loads(json_text)
+        else:
+            print("ERROR: Could not find a valid JSON object in the AI response.")
+            print("Raw response from API:", response.text)
+            raise ValueError("No valid JSON found in response.")
+            
     except Exception as e:
-        print("An error occurred during content generation or JSON parsing.")
-        print(f"Error details: {e}")
-        print("Raw response from API:", response.text)
+        print(f"An error occurred during content generation or JSON parsing: {e}")
         raise

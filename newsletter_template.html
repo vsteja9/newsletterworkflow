@@ -10,79 +10,79 @@
 <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color:#e9e9e9;">
     <tr>
         <td align="center">
-            <table width="800" border="0" cellspacing="0" cellpadding="0" style="max-width: 800px; background-color: #ffffff; margin: 20px 0;">
-                
-                <!-- HEADER (Unchanged) -->
-                <tr>
-                    <td style="background-color: #5e2a84; padding: 10px 40px 20px 40px;">
-                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
-                            <tr>
-                                <td width="50%" valign="bottom">
-                                    <h1 style="color: #ffffff; font-size: 52px; margin: 0; font-weight: bold; padding-top:20px;">TECH BYTES</h1>
-                                </td>
-                                <td width="50%" valign="top" align="right">
-                                    <table border="0" cellspacing="0" cellpadding="0"><tr><td valign="middle" style="padding-right: 15px;"><table border="0" cellspacing="0" cellpadding="0"><tr><td height="2" style="font-size: 2px; line-height: 2px; border-bottom: 2px solid #FFFFFF; width: 150px;">&nbsp;</td></tr><tr><td height="2" style="font-size: 2px; line-height: 2px;">&nbsp;</td></tr><tr><td height="2" style="font-size: 2px; line-height: 2px; border-bottom: 2px solid #FFFFFF;">&nbsp;</td></tr><tr><td height="2" style="font-size: 2px; line-height: 2px;">&nbsp;</td></tr><tr><td height="2" style="font-size: 2px; line-height: 2px; border-bottom: 2px solid #FFFFFF;">&nbsp;</td></tr><tr><td height="2" style="font-size: 2px; line-height: 2px;">&nbsp;</td></tr><tr><td height="2" style="font-size: 2px; line-height: 2px; border-bottom: 2px solid #FFFFFF;">&nbsp;</td></tr><tr><td height="2" style="font-size: 2px; line-height: 2px;">&nbsp;</td></tr><tr><td height="2" style="font-size: 2px; line-height: 2px; border-bottom: 2px solid #FFFFFF;">&nbsp;</td></tr><tr><td height="2" style="font-size: 2px; line-height: 2px;">&nbsp;</td></tr><tr><td height="2" style="font-size: 2px; line-height: 2px; border-bottom: 2px solid #FFFFFF;">&nbsp;</td></tr></table></td><td valign="middle"><img src="cid:logoimage" alt="Paathshaala Logo" width="100" style="display: block;"></td></tr></table>
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-                
-                <!-- BULLETIN INFO BAR (Unchanged) -->
-                <tr>
-                    <td align="right" style="padding: 5px 40px;">
-                        <p style="color: #000000; font-size: 14px; margin: 0;"><strong>Bulletin {{ bulletin_number }} | {{ date }}</strong></p>
-                    </td>
-                </tr>
-
-                <!-- HERO IMAGE (Unchanged) -->
+            <table width="800" border="1" cellspacing="0" cellpadding="0" style="max-width: 800px; background-color: #ffffff; margin: 20px 0; border-color: #000000; border-collapse: collapse;">
                 <tr>
                     <td>
-                        <img src="cid:heroimage" alt="Hero Image" style="display: block; width: 100%; max-height: 250px; object-fit: cover;">
-                    </td>
-                </tr>
-
-                <!-- *** CORRECTED MAIN CONTENT BODY with SINGLE BORDER *** -->
-                <tr>
-                    <td style="padding: 25px 40px;">
-                        <!-- This new table adds the single outer border and internal padding -->
-                        <table width="100%" border="1" cellspacing="0" cellpadding="20" style="border-collapse: collapse; border-color: #000000;">
+                        <!-- NEW HEADER STRUCTURE for the Correct Layered Effect -->
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0" >
+                            <!-- Top section with Title -->
                             <tr>
-                                <td valign="top">
-                                    <!-- The original two-column layout is nested inside, without borders -->
-                                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <!-- <td style="padding: 20px 40px 10px 40px; background-color: #5e2a84;" >
+                                    <h1 style="color: #ffffff; font-size: 52px; margin: 0; font-weight: bold;">TECH BYTES</h1>
+                                    <img src="cid:logoimage" alt="Paathshaala Logo" width="100" style="display: block;">
+                                </td> -->
+
+                                <td style="padding: 20px 40px 10px 40px; background-color: #5e2a84;">
+  <table width="100%" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+      <!-- Left text -->
+      <td align="left" valign="middle">
+        <h1 style="color: #ffffff; font-size: 52px; margin: 0; font-weight: bold;">
+          TECH BYTES
+        </h1>
+      </td>
+      <!-- Right image -->
+      <td align="right" valign="middle">
+        <img src="cid:logoimage" alt="Paathshaala Logo" width="100" style="display: block;">
+      </td>
+    </tr>
+  </table>
+</td>
+
+                            </tr>
+                            <!-- Bottom section containing the white box -->
+                            <tr>
+                                <td style="padding: 0 40px 0 40px;">
+                                    <table width="100%"  border="0" cellspacing="0" cellpadding="0" style="background-color: #ffffff;">
                                         <tr>
-                                            <!-- LEFT COLUMN (Unchanged) -->
-                                            <td width="50%" valign="top" style="padding-right: 20px;">
-                                                <h3 style="font-size: 16px; color: #000000; margin: 0 0 10px 0;">{{ topics[0].title }}</h3>
-                                                <p style="font-size: 14px; color: #333333; line-height: 1.6; margin: 0; text-align: justify;">{{ topics[0].content }}{% if topics[0].author %}<br><em>- {{ topics[0].author }}</em>{% endif %}</p>
-                                                <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin: 20px 0;"><tr><td height="1" style="border-bottom: 1px solid #cccccc;">&nbsp;</td></tr></table>
-                                                <h3 style="font-size: 16px; color: #000000; margin: 0 0 10px 0;">{{ topics[1].title }}</h3>
-                                                <p style="font-size: 14px; color: #333333; line-height: 1.6; margin: 0; text-align: justify;">{{ topics[1].content }}{% if topics[1].author %}<br><em>- {{ topics[1].author }}</em>{% endif %}</p>
-                                            </td>
-                                            
-                                            <!-- RIGHT COLUMN (Unchanged) -->
-                                            <td width="50%" valign="top" style="padding-left: 20px;">
-                                                <h3 style="font-size: 16px; color: #000000; margin: 0 0 10px 0;">{{ topics[2].title }}</h3>
-                                                <p style="font-size: 14px; color: #333333; line-height: 1.6; margin: 0; text-align: justify;">{{ topics[2].content }}{% if topics[2].author %}<br><em>- {{ topics[2].author }}</em>{% endif %}</p>
-                                                <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin: 20px 0;"><tr><td height="1" style="border-bottom: 1px solid #cccccc;">&nbsp;</td></tr></table>
-                                                <h3 style="font-size: 16px; color: #000000; margin: 0 0 10px 0;">{{ topics[3].title }}</h3>
-                                                <p style="font-size: 14px; color: #333333; line-height: 1.6; margin: 0; text-align: justify;">{{ topics[3].content }}{% if topics[3].author %}<br><em>- {{ topics[3].author }}</em>{% endif %}</p>
+                                            <td align="right" style="padding: 10px 20px;">
+                                                <!-- <table border="0" cellspacing="0" cellpadding="0"><tr><td valign="middle" style="padding-right: 15px;"><table border="0" cellspacing="0" cellpadding="0"><tr><td height="2" style="font-size: 2px; line-height: 2px; border-bottom: 2px solid #000000; width: 150px;">&nbsp;</td></tr><tr><td height="2" style="font-size: 2px; line-height: 2px;">&nbsp;</td></tr><tr><td height="2" style="font-size: 2px; line-height: 2px; border-bottom: 2px solid #000000;">&nbsp;</td></tr><tr><td height="2" style="font-size: 2px; line-height: 2px;">&nbsp;</td></tr><tr><td height="2" style="font-size: 2px; line-height: 2px; border-bottom: 2px solid #000000;">&nbsp;</td></tr><tr><td height="2" style="font-size: 2px; line-height: 2px;">&nbsp;</td></tr><tr><td height="2" style="font-size: 2px; line-height: 2px; border-bottom: 2px solid #000000;">&nbsp;</td></tr><tr><td height="2" style="font-size: 2px; line-height: 2px;">&nbsp;</td></tr><tr><td height="2" style="font-size: 2px; line-height: 2px; border-bottom: 2px solid #000000;">&nbsp;</td></tr><tr><td height="2" style="font-size: 2px; line-height: 2px;">&nbsp;</td></tr><tr><td height="2" style="font-size: 2px; line-height: 2px; border-bottom: 2px solid #000000;">&nbsp;</td></tr></table></td><td valign="middle"><img src="cid:logoimage" alt="Paathshaala Logo" width="100" style="display: block;"></td></tr></table> -->
+                                                <p style="color: #000000; font-size: 14px; margin: 5px 0 0;"><strong>Bulletin {{ bulletin_number }} | {{ date }}</strong></p>
                                             </td>
                                         </tr>
                                     </table>
                                 </td>
                             </tr>
+                            <!-- Hero Image -->
+                            <tr>
+                                <td style="padding: 0 0 0 0; "><img src="cid:heroimage" alt="Hero Image" style="display: block; width: 100%;"></td>
+                            </tr>
+                            <!-- Bottom padding for purple background -->
+                            <tr>
+                                <!-- <td height="20" style="font-size:20px; line-height:20px;">&nbsp;</td> -->
+                            </tr>
                         </table>
-                    </td>
-                </tr>
 
-                <!-- DYNAMIC SIGNATURE WILL BE INSERTED HERE BY main.py -->
+                        <!-- MAIN CONTENT BODY -->
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0" style="padding: 20px 30px;">
+                            <tr>
+                                <!-- LEFT COLUMN (Two smaller topics) -->
+                                <td width="50%" valign="top" style="padding-right: 10px;">
+                                    <table width="100%" border="1" cellspacing="0" cellpadding="15" style="border-collapse: collapse; border-color: #000000; margin-bottom: 20px; background-color:#f5f5f5;"><tr><td valign="top"><h3 style="font-size: 16px; color: #000000; margin: 0 0 10px 0;">{{ left_topics[0].title }}</h3><p style="font-size: 14px; color: #333333; line-height: 1.6; margin: 0; text-align: justify;">{{ left_topics[0].content }}</p></td></tr></table>
+                                    <table width="100%" border="1" cellspacing="0" cellpadding="15" style="border-collapse: collapse; border-color: #000000; background-color:#f5f5f5;"><tr><td valign="top"><h3 style="font-size: 16px; color: #000000; margin: 0 0 10px 0;">{{ left_topics[1].title }}</h3><p style="font-size: 14px; color: #333333; line-height: 1.6; margin: 0; text-align: justify;">{{ left_topics[1].content }}</p></td></tr></table>
+                                </td>
+                                <!-- RIGHT COLUMN (One big topic + Fun Zone) -->
+                                <td width="50%" valign="top" style="padding-left: 10px;">
+                                    <table width="100%" border="1" cellspacing="0" cellpadding="15" style="border-collapse: collapse; border-color: #000000; margin-bottom: 20px; background-color:#f5f5f5;"><tr><td valign="top"><h3 style="font-size: 16px; color: #000000; margin: 0 0 10px 0;">{{ right_topic.title }}</h3><p style="font-size: 14px; color: #333333; line-height: 1.6; margin: 0; text-align: justify;">{{ right_topic.content }}</p></td></tr></table>
+                                    <table width="100%" border="0" cellspacing="0" cellpadding="15"><tr><td valign="top"><h3 style="font-size: 16px; color: #000000; margin: 0 0 10px 0;">Fun Zone 😊</h3><ol style="margin: 0 0 15px 0; padding-left: 20px; font-size: 14px; color: #333333; line-height: 1.6;">{% for riddle in fun_zone.riddles %}<li>{{ riddle }}</li>{% endfor %}</ol><h3 style="font-size: 16px; color: #000000; margin: 0 0 5px 0;">Kudos to Our Last Week Winners 🎉:</h3><ol style="margin: 0 0 15px 0; padding-left: 20px; font-size: 14px; color: #333333; line-height: 1.6;">{% for winner in last_week_winners %}<li>{{ winner }}</li>{% endfor %}</ol><h3 style="font-size: 16px; color: #000000; margin: 0 0 5px 0;">Note:</h3><ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #333333; line-height: 1.6;"><li>Winners will be announced in the next edition.</li><li>All the answers should be sent through a single mail.</li></ul></td></tr></table>
+                                </td>
+                            </tr>
+                        </table>
 
-                <!-- FOOTER (Unchanged) -->
-                <tr>
-                    <td style="background-color: #5e2a84; padding: 20px 40px; text-align: center;">
-                        <p style="color: #ffffff; font-size: 14px; margin: 0;">If you have exciting content you'd like to share, feel free to write to us at <a href="mailto:Paathshaala.Team@ncrvoyix.com" style="color: #ffffff; text-decoration: underline;">Paathshaala.Team@ncrvoyix.com</a> and we may feature your contribution in our next issue.</p>
+                        <!-- FOOTER -->
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr><td style="background-color: #5e2a84; padding: 20px 40px; text-align: center;"><p style="color: #ffffff; font-size: 14px; margin: 0;">If you have exciting content you'd like to share, feel free to write to us at <a href="mailto:Paathshaala.Team@ncrvoyix.com" style="color: #ffffff; text-decoration: underline;">Paathshaala.Team@ncrvoyix.com</a> and we may feature your contribution in our next issue.</p></td></tr>
+                        </table>
                     </td>
                 </tr>
             </table>
